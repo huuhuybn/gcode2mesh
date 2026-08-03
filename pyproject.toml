@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gcode2mesh"
+version = "0.1.0"
+description = "Reconstruct a 3D mesh (STL, OBJ, GLB) from G-code toolpaths — FDM and CNC dialects."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "MiConvert", email = "dev@miconvert.com" }]
+keywords = ["gcode", "g-code", "stl", "obj", "glb", "mesh", "3d-printing", "cnc", "toolpath", "trimesh"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Manufacturing",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Graphics :: 3D Modeling",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "numpy>=1.20",
+  "trimesh>=3.9",
+]
+
+[project.optional-dependencies]
+# Without these the tube fallback is used: beads do not fuse, so the result is a
+# bundle of touching tubes rather than a solid shell.
+voxel = ["scipy>=1.7", "scikit-image>=0.19"]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://miconvert.com/en/gcode-to-stl?utm_source=pypi&utm_medium=listing&utm_campaign=gcode2mesh"
+"Convert online" = "https://miconvert.com/en/gcode-to-3mf?utm_source=pypi&utm_medium=listing&utm_campaign=gcode2mesh"
+
+[project.scripts]
+gcode2mesh = "gcode2mesh.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

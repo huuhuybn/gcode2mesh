@@ -1,0 +1,9 @@
+(gcode2mesh test fixture - CNC dialect, no E axis)
+G21
+G90
+G0 X0 Y0 Z5.0
+G1 X20 Y0 Z1.0 F300
+G1 X20 Y20 Z1.0 F300
+G1 X0 Y20 Z1.0 F300
+G1 X0 Y0 Z1.0 F300
+M30
