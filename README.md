@@ -8,6 +8,9 @@ machine was told to go. That makes this a **reconstruction**, not a conversion:
 the output approximates the printed or machined part, and it will not match the
 model the slicer started from.
 
+Online version: [https://miconvert.com/en/gcode-to-stl](https://miconvert.com/en/gcode-to-stl?utm_source=pypi&utm_medium=readme&utm_campaign=gcode2mesh) (no install; the file is uploaded and
+reconstructed on the MiConvert server, free up to 50 MB).
+
 ```bash
 pip install gcode2mesh          # tube reconstruction
 pip install "gcode2mesh[voxel]" # solid reconstruction (recommended)
@@ -75,7 +78,7 @@ MIT.
 ---
 
 Built by [MiConvert](https://miconvert.com/en/gcode-to-stl?utm_source=pypi&utm_medium=readme&utm_campaign=gcode2mesh),
-which runs the same reconstruction in the browser if you would rather not
-install anything —
+which runs the same reconstruction online (on its server) if you would rather
+not install anything —
 [G-code to STL](https://miconvert.com/en/gcode-to-stl?utm_source=pypi&utm_medium=readme&utm_campaign=gcode2mesh) ·
 [G-code to 3MF](https://miconvert.com/en/gcode-to-3mf?utm_source=pypi&utm_medium=readme&utm_campaign=gcode2mesh)
